@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Earnings Compass</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Investor Workbench</p>
+        <h1>Earnings Compass</h1>
+        <p class="lede">
+          Track operating metrics from earnings reports, compare management guidance, and turn noisy quarterly data into a cleaner decision signal.
+        </p>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Companies</h2>
+          <span id="company-count" class="panel-tag"></span>
+        </div>
+        <div class="search-block">
+          <label for="ticker-search" class="sr-only">Search company or ticker</label>
+          <input id="ticker-search" class="search-input" type="search" placeholder="Search ticker or company name">
+          <div id="search-results" class="search-results" aria-live="polite"></div>
+        </div>
+        <div class="watchlist-toolbar">
+          <button id="watchlist-filter" class="toggle-chip" type="button" aria-pressed="false">Watchlist only</button>
+          <span id="watchlist-count" class="watchlist-count">0 saved</span>
+        </div>
+        <div id="company-list" class="company-list" aria-label="Company list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Decision Lens</h2>
+        </div>
+        <div class="slider-group">
+          <label for="growth-weight">Growth</label>
+          <input id="growth-weight" type="range" min="20" max="60" value="40">
+          <span id="growth-value">40%</span>
+        </div>
+        <div class="slider-group">
+          <label for="profitability-weight">Profitability</label>
+          <input id="profitability-weight" type="range" min="20" max="60" value="35">
+          <span id="profitability-value">35%</span>
+        </div>
+        <div class="slider-group">
+          <label for="predictability-weight">Predictability</label>
+          <input id="predictability-weight" type="range" min="10" max="40" value="25">
+          <span id="predictability-value">25%</span>
+        </div>
+        <p class="panel-note">
+          Adjust weights to reflect whether you care more about top-line expansion, cash generation, or consistency versus guidance.
+        </p>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">Quarterly Signal</p>
+          <div class="hero-title-row">
+            <h2 id="hero-company">Select a company</h2>
+            <button id="watchlist-toggle" class="watchlist-button" type="button" aria-pressed="false">Add to watchlist</button>
+          </div>
+          <p id="hero-summary" class="hero-summary"></p>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <span class="meta-label">Decision</span>
+            <strong id="hero-decision">-</strong>
+          </div>
+          <div>
+            <span class="meta-label">Score</span>
+            <strong id="hero-score">-</strong>
+          </div>
+          <div>
+            <span class="meta-label">Latest Quarter</span>
+            <strong id="hero-quarter">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-layout">
+        <article class="panel stat-panel">
+          <div class="panel-header">
+            <h2>Snapshot</h2>
+          </div>
+          <div id="snapshot-grid" class="snapshot-grid"></div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-header">
+            <h2>Metric Trend</h2>
+            <div class="chart-controls">
+              <label for="metric-select" class="sr-only">Metric</label>
+              <select id="metric-select"></select>
+            </div>
+          </div>
+          <div id="trend-chart" class="trend-chart" aria-live="polite"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Forecast</h2>
+          </div>
+          <div id="forecast-card" class="forecast-card"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Why This Score</h2>
+          </div>
+          <div id="score-breakdown" class="score-breakdown"></div>
+        </article>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-header">
+          <h2>Earnings History</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Quarter</th>
+                <th>Revenue</th>
+                <th>YoY Growth</th>
+                <th>FCF</th>
+                <th>FCF Margin</th>
+                <th>RPS</th>
+                <th>DAU / Usage</th>
+                <th>Guide</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./src/data.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>
